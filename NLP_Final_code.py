@@ -1,7 +1,6 @@
 import os
 from dotenv import load_dotenv
-# from langchain_text_splitter import RecursiveCharacterTextSplitter
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain.text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_community.vectorstores import SKLearnVectorStore
 from langchain_nomic import NomicEmbeddings
@@ -39,17 +38,17 @@ def getEmbeddings(embedding_model):
     elif embedding_model=="text-embedding-3-large":
         embedding = OpenAIEmbeddings(
             model=embedding_model,
-            api_key=os.environ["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"]
+            api_key=os.environ["gemini-key"]
         )
     elif embedding_model=="text-embedding-3-small":
         embedding = OpenAIEmbeddings(
             model=embedding_model,
-            api_key=os.environ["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"]
+            api_key=os.environ["gemini-key"]
         )
     elif embedding_model=="nomic-embed-text-v1":
         embedding = NomicEmbeddings(
             model=embedding_model, 
-            nomic_api_key=os.environ["AQ.Ab8RN6L8y9vODI46vFuqmzBXE3umtjjyccbMCAXAHutV1KVx1g"]
+            nomic_api_key=os.environ["nomic-embed-key"]
         )
     elif embedding_model=="nomic-embed-text":
         embedding = OllamaEmbeddings(
@@ -83,12 +82,12 @@ def format_docs(docs):
 
 def get_llm(model_name):
     if model_name == "gpt-3.5-turbo":
-        llm = ChatOpenAI(model='gpt-3.5-turbo', temperature=0.0, api_key=os.environ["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"])
+        llm = ChatOpenAI(model='gpt-3.5-turbo', temperature=0.0, api_key=os.environ["OPEN-AI-KEY"])
     elif model_name == "gemini-1.5-pro":
         llm = ChatGoogleGenerativeAI(
             model="gemini-1.5-pro",
             temperature=0.2,
-            api_key=os.environ["AQ.Ab8RN6L8y9vODI46vFuqmzBXE3umtjjyccbMCAXAHutV1KVx1g"],
+            api_key=os.environ["gemini-key"],
             max_tokens=None,
             max_retries=2
         )
